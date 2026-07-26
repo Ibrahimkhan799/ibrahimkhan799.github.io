@@ -578,23 +578,22 @@ nav.scrolled {
 }
 .pg-card {
   width: 100%; max-width: 560px;
-  aspect-ratio: 16 / 10;
-  border-radius: 20px; overflow: hidden;
+  border-radius: 0px; overflow: hidden;
   position: relative;
   box-shadow: 0 32px 80px rgba(0,0,0,.5);
   clip-path: inset(100% 0 0 0 round 20px);
   transition: clip-path .8s cubic-bezier(.25,.46,.45,.94), box-shadow .6s;
 }
-.pg-slide.active .pg-card {
-  clip-path: inset(0% 0 0 0 round 20px);
-}
-.pg-card-bg {
-  position: absolute; inset: 0;
-  background-size: contain; background-position: center;
+.pg-card-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
   transition: transform .6s cubic-bezier(.25,.46,.45,.94);
 }
-.pg-slide.active .pg-card-bg { transform: scale(1); }
-.pg-card:hover .pg-card-bg { transform: scale(1.04); }
+.pg-slide.active .pg-card {
+  clip-path: inset(0% 0 0 0 round 12px);
+}
 
 /* card decorative SVG elements */
 .pg-card-overlay {
@@ -603,12 +602,6 @@ nav.scrolled {
   display: flex; align-items: center; justify-content: center;
 }
 .pg-card-icon { opacity: .18; }
-
-/* slide gradient BGs */
-.pg-bg-1 { background-image: url(assets/project-1.webp); }
-.pg-bg-2 { background-image: url(assets/project-2.webp); }
-.pg-bg-3 { background-image: url(assets/project-3.png); }
-.pg-bg-4 { background-image: url(assets/project-4.webp); }
 
 /* side progress */
 .pg-progress {
@@ -1031,7 +1024,7 @@ footer {
 
 <!-- PROJECTS — STICKY PIN GALLERY -->
 <section id="projects">
-  <div class="pg-outer" id="pgOuter" style="--slide-count:4;">
+  <div class="pg-outer" id="pgOuter" style="--slide-count:5;">
 
     <div class="pg-sticky" id="pgSticky">
 
@@ -1041,7 +1034,7 @@ footer {
       <!-- top bar -->
       <div class="pg-topbar">
         <span class="pg-label">Recent Work</span>
-        <span class="pg-counter"><span class="pg-counter-current" id="pgCurrent">01</span> / 04</span>
+        <span class="pg-counter"><span class="pg-counter-current" id="pgCurrent">01</span> / 05</span>
       </div>
 
       <!-- slides -->
@@ -1057,7 +1050,7 @@ footer {
           </div>
           <div class="pg-visual">
             <div class="pg-card">
-              <div class="pg-card-bg pg-bg-1"></div>
+                <img src="assets/project-1.webp" alt="Perceptix - Data Analytics Website" class="pg-card-img">
             </div>
           </div>
         </div>
@@ -1073,7 +1066,7 @@ footer {
           </div>
           <div class="pg-visual">
             <div class="pg-card">
-              <div class="pg-card-bg pg-bg-2"></div>
+                <img src="assets/project-2.webp" alt="AI Startup Landing Page Design" class="pg-card-img">
             </div>
           </div>
         </div>
@@ -1089,7 +1082,7 @@ footer {
           </div>
           <div class="pg-visual">
             <div class="pg-card">
-              <div class="pg-card-bg pg-bg-3"></div>
+                <img src="assets/project-3.png" alt="Notion Kanban" class="pg-card-img">
             </div>
           </div>
         </div>
@@ -1104,7 +1097,33 @@ footer {
           </div>
           <div class="pg-visual">
             <div class="pg-card">
-              <div class="pg-card-bg pg-bg-4"></div>
+              <img src="assets/project-4.webp" alt="Car Rental Landing Page Design" class="pg-card-img">
+            </div>
+          </div>
+        </div>
+
+        <!-- 05 -->
+        <div class="pg-slide" data-index="4">
+          <div class="pg-info">
+            <div class="pg-slide-num">05</div>
+            <h2 class="pg-title"><span class="pg-title-inner">Lumina - Connected Workspace</span></h2>
+            <div class="pg-tags">
+              <span class="pg-tag">Next.js 16</span>
+              <span class="pg-tag">React 19</span>
+              <span class="pg-tag">Tailwind CSS v4</span>
+              <span class="pg-tag">Convex</span>
+              <span class="pg-tag">Clerk</span>
+            </div>
+            <p class="pg-desc">
+              A unified connected workspace for ideas, documents, and plans. Features rich text editing, AI-powered assistance, real-time sync with Convex, and Clerk authentication.
+            </p>
+            <a href="https://lumina-workspaces.vercel.app" target="_blank" class="pg-link">
+              Live Demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="pg-visual">
+            <div class="pg-card">
+              <img src="assets/project-5.png" alt="Lumina Workspaces" class="pg-card-img">
             </div>
           </div>
         </div>
@@ -1117,6 +1136,7 @@ footer {
         <div class="pg-dot" data-dot="1"></div>
         <div class="pg-dot" data-dot="2"></div>
         <div class="pg-dot" data-dot="3"></div>
+        <div class="pg-dot" data-dot="4"></div>
       </div>
 
       <!-- bottom bar -->
@@ -1342,6 +1362,7 @@ document.querySelectorAll('.stat-num').forEach(c => counterObs.observe(c));
     'radial-gradient(ellipse 60% 50% at 70% 50%, rgba(80,40,0,.5) 0%, transparent 70%)',
     'radial-gradient(ellipse 60% 50% at 70% 50%, rgba(10,50,20,.55) 0%, transparent 70%)',
     'radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,40,80,.5) 0%, transparent 70%)',
+    'radial-gradient(ellipse 60% 50% at 70% 50%, rgba(120,40,140,.5) 0%, transparent 70%)', // Lumina glow
   ];
 
   function goTo(idx) {
